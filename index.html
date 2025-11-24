@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>青春陪伴 - 青少年性心理陪伴式GALGAME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 主菜单 -->
+    <div id="mainMenu" class="screen active">
+        <div class="menu-background"></div>
+        <div class="menu-container">
+            <button class="music-control-btn" id="mainMenuMusicBtn">🔊</button>
+            <h1 class="game-title">青春陪伴</h1>
+            <p class="game-subtitle">一段关于成长与理解的旅程</p>
+            <div class="menu-buttons">
+                <button class="menu-btn" id="startBtn">开始游戏</button>
+                <button class="menu-btn" id="loadBtn">读取存档</button>
+                <button class="menu-btn" id="aboutBtn">关于游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 路线选择 -->
+    <div id="routeSelect" class="screen">
+        <div class="route-background"></div>
+        <div class="route-container">
+            <button class="music-control-btn" id="routeSelectMusicBtn">🔊</button>
+            <h2 class="route-title">选择你的视角</h2>
+            <div class="route-cards">
+                <div class="route-card" data-route="female">
+                    <div class="character-preview female-preview"></div>
+                    <h3>女生视角</h3>
+                    <p>与林若薇一起探索成长中的困惑</p>
+                </div>
+                <div class="route-card" data-route="male">
+                    <div class="character-preview male-preview"></div>
+                    <h3>男生视角</h3>
+                    <p>与周行止一起面对青春期的挑战</p>
+                </div>
+            </div>
+            <button class="back-btn" id="backToMenuBtn">返回主菜单</button>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="gameScreen" class="screen">
+        <!-- 背景场景 -->
+        <div id="background" class="background"></div>
+        
+        <!-- 角色立绘 -->
+        <div id="characterSprite" class="character-sprite"></div>
+        
+        <!-- 对话框 -->
+        <div id="dialogBox" class="dialog-box">
+            <div class="dialog-name" id="dialogName"></div>
+            <div class="dialog-text" id="dialogText"></div>
+            <div class="dialog-continue">点击继续...</div>
+        </div>
+
+        <!-- 选项框 -->
+        <div id="choiceBox" class="choice-box hidden">
+            <div class="choice-title">请选择：</div>
+            <div id="choices" class="choices"></div>
+        </div>
+
+        <!-- 游戏菜单 -->
+        <div id="gameMenu" class="game-menu hidden">
+            <button class="menu-option" id="saveBtn">存档</button>
+            <button class="menu-option" id="loadGameBtn">读档</button>
+            <button class="menu-option" id="skipBtn">跳过已读</button>
+            <button class="menu-option" id="autoBtn">自动播放</button>
+            <button class="menu-option" id="backToMainBtn">返回主菜单</button>
+            <button class="menu-option" id="closeMenuBtn">关闭</button>
+        </div>
+
+        <!-- 游戏控制按钮 -->
+        <div class="game-controls">
+            <button class="control-btn" id="menuToggleBtn">菜单</button>
+            <button class="control-btn" id="skipToggleBtn">跳过</button>
+            <button class="control-btn" id="musicToggleBtn">🔊</button>
+        </div>
+
+        <!-- 好感度显示 -->
+        <div id="trustDisplay" class="trust-display">
+            <div class="trust-label">信任度</div>
+            <div class="trust-bar">
+                <div class="trust-fill" id="trustFill"></div>
+            </div>
+            <div class="trust-value" id="trustValue">0</div>
+        </div>
+    </div>
+
+    <!-- 关于页面 -->
+    <div id="aboutScreen" class="screen">
+        <div class="about-container">
+            <h2>关于游戏</h2>
+            <div class="about-content">
+                <p>《青春陪伴》是一款以心理教育与情绪陪伴为核心的互动式视觉小说。</p>
+                <p>我们希望通过游戏的方式，帮助青少年更好地理解和面对成长过程中的困惑与挑战。</p>
+                <p><strong>主题：</strong>性认同、性取向、身体焦虑、性好奇与安全意识</p>
+                <p><strong>理念：</strong>好奇不是错，不确定不是错，害怕也不是错。错的是让你觉得这些必须一个人扛。</p>
+            </div>
+            <button class="back-btn" id="backFromAboutBtn">返回</button>
+        </div>
+    </div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop>
+        <source src="audio/bgm.mp3" type="audio/mpeg">
+        <source src="audio/bgm.ogg" type="audio/ogg">
+        您的浏览器不支持音频播放。
+    </audio>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
